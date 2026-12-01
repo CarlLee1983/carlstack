@@ -80,3 +80,9 @@ print(Counter(row["language"] for row in rows))
 - 未動 git index、未 commit/push；本 worker 不宣稱部署
 - 定向 `pnpm exec prettier` 初次遭本機 pnpm 11.19.0 不符 engines >=12.1.0 擋下；改用既有 local prettier 執行檔檢查，不修改 engines 或 policy
 - 全站 content policy、check、test、production build、RSS/sitemap/series 及部署交由整合 worker 執行並記錄
+
+## 2026-12-01 更新：多代理審查的彙整
+
+- [GitHub 11 月 30 日工程文](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)說明同／異模型平行審查、投票去重、代理彙整及成本取捨。獨立命中的機率算式是理論例子，不是實際團隊的成效承諾。
+- 按精確來源 URL、文章標題、Copilot、ReviewBench 與代理彙整查正文、研究、文章佇列及 open PR；沿用本篇現有驗收框架，無新增重複系列或封面。
+- 單票退款例子、固定 PR 回放及門檻設計是教學假設；沒有運行 Copilot、ReviewBench、付費模型或自動核准。
