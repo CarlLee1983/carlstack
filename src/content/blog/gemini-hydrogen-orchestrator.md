@@ -62,3 +62,5 @@ Google 報告 Orchestrator 在 Terminal-Bench 4.1 接近 Carbon 的任務成功�
 若一種模式比較快，卻經常略過資料遷移或權限檢查，就把這類工作另外分類。不要只看全部任務的平均值。評估方法也可對照[Gemini Decisions API 的批次與延遲](/blog/gemini-decisions-batch-latency/)，將官方速度數字與自己的完整工作時間分開。
 
 第一次試用可選一個有明確回歸測試的訂單修改，先寫下允許變更的範圍和重新規劃條件。最後逐項核對需求、程式差異與測試結果，再決定下一批工作是否採用相同分工。
+
+若工作已能分給多位工作者，並且需要交給另一套工具檢查，見[用 Antigravity Swarm 分工、Codex 複審](/blog/antigravity-swarm-codex-review/)。
