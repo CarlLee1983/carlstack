@@ -17,7 +17,7 @@ repositoryUrl: https://github.com/stablyai/orca
 
 GitHub Actions 出現紅燈時，最花時間的往往是找出哪個 job 先出錯、它跑的是哪個 commit，以及錯誤值不值得立刻處理。Orca Bot 可以接手第一輪查證。第一個 bot 只需要讀一個 repo，交付失敗連結、判斷依據和下一步。不必先開 Slack、給寫入權限，或讓它自動重跑 CI。
 
-[Orca 官方案例](https://orca.dev/docs/bots/use-cases#watch-ci-and-fix-a-failing-check)有 CI failures 範本。Bot 負責接工作與回報，實際執行的是你選定主機上的 Codex、Claude Code 或其他支援的 agent。要改程式時，Orca 可以建立獨立的 Git worktree 交給 worker，最後把分支與 PR 帶回來。若想先理解工作目錄怎麼分，見[既有 Orca worktree 文章](/blog/orca-ade-git-worktree-multi-agent-orchestration/)。
+[Orca 官方案例](https://orca.dev/docs/bots/use-cases#watch-ci-and-fix-a-failing-check)有 CI failures 範本。Bot 負責接工作與回報，實際執行的是你選定主機上的 Codex、Claude Code 或其他支援的 agent。要改程式時，Orca 可以建立獨立的 Git worktree 交給 worker，最後把分支與 PR 帶回來。若想先理解工作目錄怎麼分，見[既有 Orca worktree 文章](/blog/orca-ade-git-worktree-multi-agent-orchestration/)；想比較 CI 以外的 bot 應用該怎麼排上線順序，見 [Orca Bot 應用分級](/blog/orca-bot-use-cases-write-scope-tiers/)。
 
 ## 用一筆舊 run 驗收報告
 
