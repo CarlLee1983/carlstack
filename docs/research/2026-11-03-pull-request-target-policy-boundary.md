@@ -21,3 +21,5 @@
 已目視相鄰sandbox-authority-boundary-acceptance（紙雕等角、奶油/藍/橙、雙圓圍牆）和hackerbooks-source-preserving-index（繪畫筆觸、鼠尾草/陶土、書桌近景）。本篇採輸送帶/門與窄通道的隱喻、網點絲印、非對稱斜向構圖、朱紅/黑/米白、警覺清楚；媒材/構圖/配色均區分。
 
 正式image_gen產物 exec-47e1d938-75c1-49b0-93f8-98ed1184eaba.png，裁為1600×900 WebP quality86。已目視全尺寸與400×225卡片，閘門、摺紙、標籤及工具箱清楚，無文字或品牌Logo。未新增正文圖解。
+
+- 2026-12-03 補查：[12 月 2 日 GitHub 執行公告](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/)確認生效、既有適用政策不變，並建議查 Policy insights；未更動或實跑任何 repo 政策。

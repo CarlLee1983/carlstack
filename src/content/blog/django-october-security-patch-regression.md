@@ -105,3 +105,5 @@ rollout:
 下一步可以從 formset 開始：列出所有能由表單設定主鍵的模型，挑一條限定 queryset 的寫入路徑，補上「集合外物件未變更」的斷言。這比一張只有版本號的升級截圖，更能防止邊界在下一次重構時消失。
 
 延伸閱讀：[LMCache 程序間傳輸的信任邊界](/blog/lmcache-multiprocess-pickle-trust-boundary/)把同樣的入口盤點用在推理快取，分開檢查 HTTP 與 ZeroMQ 的實際暴露面。
+
+後續更新：[Django 12 月安全更新後，如何清除舊快取](/blog/django-december-cache-patch/)。

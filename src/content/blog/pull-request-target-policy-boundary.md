@@ -1,7 +1,8 @@
 ---
-title: pull_request_target 延後封鎖：先拆開 PR 測試與高權限自動化
-description: GitHub 將公開儲存庫的 pull_request_target 預設封鎖延至 12 月 2 日。趁兩次短暫封鎖演練前，盤點程式碼來源、執行身分與例外範圍，避免為了恢復 CI 而整批放行。
+title: GitHub 公開儲存庫的 pull_request_target 封鎖與排查
+description: GitHub 從 12 月 2 日開始預設封鎖受影響公開儲存庫的 pull_request_target。從 Policy insights 區分政策拒絕與測試失敗，再檢查執行來源與例外範圍。
 publishDate: 2026-11-03T10:13:00+08:00
+updatedDate: 2026-12-03T10:06:06+08:00
 draft: false
 featured: false
 tags:
@@ -16,14 +17,14 @@ coverAlt: 紅黑網點印刷風格的輸送帶在實心閘門前停住摺紙物�
 
 GitHub 在 [2026 年 11 月 2 日公告](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/)，將公開儲存庫的 `pull_request_target` 預設封鎖從原訂 11 月 2 日延到 **12 月 2 日**。有適用且明確允許此事件的 Actions event policy 可形成例外。私人、internal 儲存庫與 GitHub Enterprise Server 不在這次變更範圍。
 
-多出的一個月，應拿來決定哪些工作真的需要高權限，而不是提前替所有工作流程加上允許。
+[GitHub 於 12 月 2 日確認開始執行](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/)。既有適用政策繼續有效。若外部 PR 開始不能觸發工作流程，先從 **Policy insights** 看受阻執行，再核對是否有適用的例外。已被拒絕而沒有開始執行的工作，不必先去翻測試指令。確認是測試工作就檢查能否移到權限較低的 `pull_request`；必須保留的自動化則逐一查它讀入的內容與可用權限。
 
 > [!NOTE]
-> 查核時間為 2026 年 11 月 3 日。時程與平台行為依 GitHub 官方公告和文件；下列盤點與驗收方式是工程建議，未在讀者的儲存庫或實際封鎖時段執行，也沒有修改本站 Actions 設定。
+> 首次查核為 2026 年 11 月 3 日；12 月 3 日依官方公告補上正式生效與排查資訊。時程與平台行為依 GitHub 官方公告和文件；下列盤點與驗收方式是工程建議，未在讀者的儲存庫或實際封鎖時段執行，也沒有修改本站 Actions 設定。
 
 ## 兩次演練會留下失敗紀錄，不只是警告
 
-正式生效前，GitHub 安排兩次 brownout，暫時執行預設封鎖：
+正式生效前，GitHub 公告安排兩次 brownout，暫時執行預設封鎖：
 
 - 11 月 9 日 16:00–18:00 UTC，即臺灣時間 **11 月 10 日 00:00–02:00**。
 - 11 月 16 日 16:00–18:00 UTC，即臺灣時間 **11 月 17 日 00:00–02:00**。
@@ -78,4 +79,4 @@ GitHub 的[政策管理文件](https://docs.github.com/en/actions/how-tos/admini
 - 被允許的工作只保留必要動作；若輸入缺欄位、來源不符或產物格式錯誤，會停止而非猜測後繼續。
 - 暫時封鎖與正式生效時，負責人能從錯誤註記區分政策拒絕和程式失敗，並知道應停用功能還是修正設定。
 
-這份清單的通過標準，不是所有 workflow 都恢復綠燈。驗收要確認外部 PR 的程式碼驗證與高權限操作已能各自運作，例外沒有把兩者重新接在一起。12 月 2 日到來時，團隊應該只需要核對既定決策，而不是臨時為每一個失敗 run 放行。
+這份清單的通過標準，不是所有 workflow 都恢復綠燈。驗收要確認外部 PR 的程式碼驗證與高權限操作已能各自運作，例外沒有把兩者重新接在一起。現在可以先選一個被阻擋的工作，記下 Policy insights 中的原因、原本要做的事，以及可否換到低權限事件。
