@@ -2,6 +2,7 @@
 title: "挑 Orca Bot 應用要看它會寫到哪裡，而不是它會做什麼"
 description: "盤點 Orca Bots 官方 8 個用例、24 個範本與社群範本，依寫入範圍分成四級、依觸發來源再分四類，附可直接填寫的 bot-adoption.yaml、四要素任務寫法與退級停止規則。"
 publishDate: 2026-12-02T14:20:00+08:00
+updatedDate: 2026-12-03T08:10:58+08:00
 draft: false
 featured: false
 tags:
@@ -33,13 +34,13 @@ Stably AI 在 2026 年 11 月 19 日的 [Orca v1.4.265](https://orca.dev/changel
 
 - 代表應用：Daily standup notes、Project briefing、Release readiness、Unreviewed agent work、On-call handoff、Meeting prep（會前 15 分鐘彙整相關 issue、PR 與文件）、Backlog cleanup、Security check、Feedback digest、Support triage、Replies you owe、Email digest（官方註明不會寄信）。
 - 觸發：多數是排程，例如 Security check 在週一 9 點與 PR merge 時跑，Support triage 平日 9 點到 17 點每兩小時跑一次，來源見[官方範本清單](https://orca.dev/docs/bots/use-cases#more-templates)。
-- 驗收重點：結論能不能回指原始 issue、PR 或訊息。這一級出錯的代價是浪費閱讀時間，不會改到任何系統。
+- 驗收重點：結論能不能回指原始 issue、PR 或訊息。只有當執行環境確實限制寫入時，才能把風險限在錯誤回報，而不是誤改外部系統。
 
 ### L1：寫回原串或只產出草稿
 
 - 代表應用：Pull request review（列出風險變更與缺少的測試，[在你說可以之前不在 GitHub 留言](https://orca.dev/docs/bots/use-cases#review-a-pull-request-when-youre-asked)）、Release notes（草稿留在對話，要求後才開 PR 寫入 changelog）、Spec drafting、Incident notes、Bug report intake（你核准後才建 Linear issue）、GitHub issue triage（只提議 label 與重複項）。
 - 身分：原串回覆用 Orca app；你核准後的留言用你的身分。
-- 驗收重點：草稿與正式寫入之間有沒有一道你按下的確認。
+- 驗收重點：代理能產生草稿，但不能自行送出正式留言。若要求維護者核准，就由維護者或其控制的流程送出。
 
 ### L2：以你的身分改外部系統狀態
 
@@ -62,7 +63,7 @@ Stably AI 在 2026 年 11 月 19 日的 [Orca v1.4.265](https://orca.dev/changel
 3. 事件規則：GitHub 可在新 issue 與 PR、推送、留言與審查、review request、label、CI 成敗、merge conflict、merge、部署、安全警示與 workflow run 完成時觸發；Linear 可在指派、提及、新 issue 與移動 issue 時觸發。事件規則不受 Who can ask 限制，你和 bot 都在的地方，任何人的動作都可能啟動它。
 4. 外部內容：Webhook、Gmail 新信與行事曆事件。官方原話是把 webhook URL 當成密碼，持有者都能啟動 automation，要更嚴格就加 signing secret。Gmail 與行事曆規則在你的電腦上約每分鐘檢查一次。
 
-兩條軸交叉後，我會守一條規則：外部內容觸發的 automation 只配 L0 或 L1，第 3、4 類觸發要接 L2 以上，中間必須有一道你本人的核准。理由是 [security 文件](https://orca.dev/docs/bots/security#content-from-other-people)也承認，信件、issue、訊息與 webhook 內文都可能試圖操縱 bot，「當成資訊而非指令」只是給模型的規則。
+兩條軸交叉後，我會守一條規則：外部內容觸發的 automation 只配 L0 或 L1，第 3、4 類觸發要接 L2 以上，要由維護者控制的流程確認後才寫入，不能只靠 bot 的核准模式。理由是 [security 文件](https://orca.dev/docs/bots/security#content-from-other-people)也承認，信件、issue、訊息與 webhook 內文都可能試圖操縱 bot，「當成資訊而非指令」只是給模型的規則。
 
 ## 用一份 YAML 先替每個 bot 定級
 
@@ -84,7 +85,7 @@ bots:
     template: Pull request review
     tier: L1 # 草稿在對話，核准後才留言
     triggers: [github:review_requested]
-    repos: [acme/web] # 只裝一個 repo
+    repos: [acme/web] # bot 只能讀取；維護者手動送出
     needs_you: [任何 GitHub 留言, approve, request changes, merge]
     permission_mode: Ask for approval
     stop_rule: 未經核准出現在 GitHub 的留言一律視為事故
@@ -112,7 +113,7 @@ bots:
 不要開分支、不要開 PR；要升級哪一組由我指定後才派 worker（Needs you）。
 ```
 
-這段任務刻意停在 L0。等連續幾週的清單都能對上 `composer audit` 或 `npm audit` 的結果，再把最後一句改成「我同意後每組開一張 PR」，升到 L3。升級是改一句話，降級也是，這正是先寫四要素的好處。
+這段任務刻意停在 L0。等連續幾週的清單都能對上 `composer audit` 或 `npm audit` 的結果，再評估升到 L3。先確認執行帳號只對指定 repo 有寫入權，再把最後一句改成「我同意後每組開一張 PR」。單改任務文字不會變更帳號權限。
 
 ## 沒叫它時也在消耗額度
 
@@ -130,7 +131,7 @@ bots:
 - Orca 強制：Who can ask 名單比對、Look around 唯讀、記憶整理沒有工具、匯入時略過金鑰與登入檔（官方說是盡力而為）、建立新 bot 要你按下按鈕、記錄非本人請求的 `asked by` 行。
 - 只告訴模型：只在你要求時 approve、request changes 或 merge PR；寄信改成草稿；把外部內容當資訊；不索取 token；匯入的 automation 保持暫停。
 
-所以 L1 應用「核准後才留言」的保證來自 Ask for approval 這個權限模式，不是 bot 的規則。有些 agent 沒有核准模式，官方說這類 bot 一律以 Full access 執行；要核准就選 Claude Code 或 Codex。團隊要共用時，官方建議另建一個團隊用的 bot，擁有自己的權限、Google 開關與工具，但它在主機上仍以你的身分執行。
+Orca 會把 **Ask for approval** 模式交給代理，由代理決定哪些動作要詢問；如果它詢問，發出請求的人也能核准。官方不保證每則 GitHub 留言都會先經過核准，更不保證只有儲存庫維護者能核准。若團隊要求維護者審過才留言，讓 bot 只在對話產生草稿，移除可送出留言的 GitHub 工具與憑證，再由維護者送出。公開 repo 還要留意：沒有維護權限的帳號，也可能照樣留言。設定後要用測試 repo 驗證寫入確實被拒絕，不能只看 bot 的回覆。
 
 ## 社群範本與匯入一律當外部內容審
 
@@ -144,8 +145,8 @@ ZenoLab 的 90 個範本分成 Engineering、Sales、Marketing、Design、Produc
 
 ## 上線順序與退級規則
 
-我會照這個順序開：第一週只開一個 L0 排程 bot，觸發來源只有自己；第二週在一個測試 repo 加一個 L1 的 PR review；第三週才讓 L3 的 Bug investigation 在 Ask for approval 下接自己的 Slack mention。事件規則與 webhook 放最後，並且只接 L0 或 L1。
+我會照這個順序開：第一週只開一個 L0 排程 bot，觸發來源只有自己；第二週在一個測試 repo 加一個 L1 的 PR review，先由維護者手動送出留言；第三週才讓 L3 的 Bug investigation 在 Ask for approval 下接自己的 Slack mention。事件規則與 webhook 放最後，並且只接 L0 或 L1。
 
-**退級規則：任何一份報告把未知寫成結論，或 bot 在沒有你核准的情況下寫入外部系統，就把該 bot 降一級，並暫停引發問題的 automation。** 降級不用刪 bot，改四要素中的 Needs you 那一句、暫停 automation 即可，記憶與對話紀錄都保留，可以拿來查原因。
+**退級規則：任何一份報告把未知寫成結論，或 bot 在沒有你核准的情況下寫入外部系統，就把該 bot 降一級，並暫停引發問題的 automation。** 降級不用刪 bot。先暫停 automation；涉及未核准的寫入時，同時收回對應的寫入權限，確認 bot 已無法再寫入。保留記憶與對話紀錄供查核。
 
-本文於 2026 年 12 月 2 日查核 Orca 官方文件、changelog 與 ZenoLab 範本頁。分級、YAML 格式與上線順序是我的配置建議，沒有在登入的 Orca、Slack 或 Linear 環境中端到端實跑。下一步：打開 Orca 側欄的 Bots，替每個現有 bot 填上 `tier` 與 `triggers`，凡是事件規則或外部內容觸發、又落在 L2 以上的組合，先暫停它的 automation。
+本文於 2026 年 12 月 2 日查核 Orca 官方文件、changelog 與 ZenoLab 範本頁。分級、YAML 格式與上線順序是我的配置建議，沒有在登入的 Orca、Slack 或 Linear 環境中端到端實跑。12 月 3 日補查官方安全文件，修正核准模式的說明。下一步：打開 Orca 側欄的 Bots，替每個現有 bot 填上 `tier` 與 `triggers`，凡是事件規則或外部內容觸發、又落在 L2 以上的組合，先暫停它的 automation。

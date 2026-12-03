@@ -7,3 +7,5 @@
 - 分級（L0–L3）、觸發來源四分類、`bot-adoption.yaml` 與上線順序是作者配置建議，不是 Orca 產品分類；未在登入的 Orca、Slack、Linear 環境端到端實跑。
 - 封面方向：水彩加細墨線、正面對稱構圖、磚紅牆與黃銅鑰匙櫃、晨間側光。鄰近封面為 CI 篇（啞面版畫、斜向近景、深青桌面）與 worktree 篇（黑曜石與發光軌道），隱喻、媒材、構圖、主色、光線皆不同。
 - 封面以內建生圖工具原創，轉為 1600 × 900 WebP；全幅與 320 × 180 縮圖已目視，無可讀文字或 logo，四排掛鉤僅最下排有鑰匙可辨。
+
+- 2026-12-03 勘誤：依 [Permissions](https://orca.dev/docs/bots/security#permissions) 與 [What Orca enforces, and what the bot is told](https://orca.dev/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told)，代理決定何時詢問，發起請求的人可核准，模式不保證逐次核准。維護者手動送出與移除寫入能力是本文的導入建議，未實測 Orca 整合。
