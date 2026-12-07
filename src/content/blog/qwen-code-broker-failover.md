@@ -40,3 +40,5 @@ coverAlt: "灰色工作檯之間由深藍色軌道相連，中央放著一枚黃
 這是一般代理可採用的驗收設計，非 Qwen 部署的實測結果。若你的代理會改檔或送出作業，除了看最終回覆，也要對照原任務 ID、工具呼叫次數與檔案內容。三者對不上，單靠介面顯示「已恢復」還不夠。
 
 延伸閱讀：[防止 Agent 工作狀態隨執行環境消失](/blog/ai-agent-runtime-durable-scaling/)。
+
+延伸閱讀：[Qwen Code 的 REPL 會保留哪些資料？](/blog/qwen-code-repl-session-state/) 說明跨工具呼叫共用的變數為什麼不能當成故障復原紀錄。
