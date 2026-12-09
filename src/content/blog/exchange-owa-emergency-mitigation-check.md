@@ -1,7 +1,8 @@
 ---
 title: "怎麼確認每台 Exchange 都套用了 OWA 緊急緩解？"
-description: "Exchange OWA 漏洞 CVE-2026-145693 已遭利用。逐台核對 M2.1.0、封鎖清單和瀏覽器例外，並把暫時緩解與正式修補分開追蹤。"
+description: "Exchange OWA 漏洞 CVE-2026-145693 已遭利用。12 月安全更新不含永久修補。逐台核對 M2.1.0、封鎖清單和瀏覽器例外。"
 publishDate: 2026-12-08T10:02:11+08:00
+updatedDate: 2026-12-09T10:04:54+08:00
 draft: false
 featured: false
 tags: [資安, 漏洞修補, 維運]
@@ -11,7 +12,9 @@ coverAlt: "三個郵件分類槽各收著一封信，其中一個槽的琥珀色
 
 公司有三台對外提供 Outlook on the web（OWA）的 Exchange，前面由負載平衡器分流。登入一次成功，只能說那次請求抵達的節點有回應；和三台都套用了緊急緩解，是不同的事。尤其之前為了移除舊漏洞的緩解而把它封鎖的節點，這次不會自己補上。
 
-Microsoft 於 2026 年 12 月 6 日公告 [CVE-2026-145693](https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693)，加拿大資安中心確認 [CISA 在 12 月 7 日將它列入 KEV](https://www.cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1236)。這個漏洞影響自架 Exchange Server 的 OWA，[CERT-EU 評為 CVSS 9.3](https://cert.europa.eu/publications/security-advisories/2026-023/)。Exchange Online 不受影響。依 [Microsoft Exchange 團隊 12 月 7 日更新](https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588)，Exchange SE 的正式安全更新仍待發布；已停止支援的 2016 與 2019 不會獲得正式修補。
+Microsoft 於 2026 年 12 月 6 日公告 [CVE-2026-145693](https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693)，[CISA 在 12 月 7 日將它列入 KEV](https://github.com/cisagov/kev-data/blob/develop/known_exploited_vulnerabilities.json)；[加拿大資安中心也發布警示](https://www.cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1236)。這個漏洞影響自架 Exchange Server 的 OWA，[CERT-EU 評為 CVSS 9.3](https://cert.europa.eu/publications/security-advisories/2026-023/)。Exchange Online 不受影響。依 [Microsoft Exchange 團隊 12 月 7 日更新](https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588)，Exchange SE 的正式安全更新仍待發布；已停止支援的 2016 與 2019 不會獲得正式修補。
+
+[Exchange 團隊 12 月 8 日的更新公告](https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442)確認，當月的 Exchange SE 安全更新**不含 CVE-2026-145693 的永久修補**，仍須保留緩解。更新單分兩欄記：12 月安全更新的安裝結果，以及每台的 M2.1.0 狀態。節點重開後先確認 Exchange 服務正常，再重查緩解狀態才放回流量。
 
 ## 逐台確認，而不是只測入口
 

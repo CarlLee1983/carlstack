@@ -1,7 +1,8 @@
 ---
-title: "Dependabot 將暫停閒置專案的漏洞警示"
-description: "GitHub 將在 2026 年 12 月 8 日暫停多數一年未活動 repository 的 Dependabot alerts。說明適用範圍、恢復方式，以及仍在營運的舊系統如何維持依賴漏洞追蹤。"
+title: "Dependabot 暫停閒置專案的漏洞警示"
+description: "GitHub 已開始暫停多數一年未活動專案的 Dependabot 警示。整理哪些專案不受影響，以及仍在營運的服務如何查核與恢復警示。"
 publishDate: 2026-11-11T10:03:26+08:00
+updatedDate: 2026-12-09T10:04:54+08:00
 draft: false
 featured: false
 tags:
@@ -12,11 +13,11 @@ cover: ../../assets/covers/dependabot-inactive-repositories.webp
 coverAlt: "橘色背景上的伺服器機櫃、日曆、琥珀色警示燈與金屬開關，呈現專案長期未更新後需要確認漏洞警示是否仍啟用。"
 ---
 
-GitHub 在 [2026 年 11 月 10 日公告](https://github.blog/changelog/2026-11-10-dependabot-alerts-will-pause-on-inactive-repositories/)，將從 **12 月 8 日**起，關閉多數一年沒有活動的 repository 的 Dependabot alerts。舊警示會封存，之後可以恢復。
+GitHub 於 [2026 年 12 月 8 日確認生效](https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/)，開始暫停多數一年沒有活動的儲存庫的 Dependabot 警示。已有警示會封存，可在重新啟用時恢復。這是 [11 月 10 日預告](https://github.blog/changelog/2026-11-10-dependabot-alerts-will-pause-on-inactive-repositories/)的正式上線。
 
-對維護舊系統的人來說，這項變動值得排進十二月的維運檢查。一個多年沒改需求、每天仍在處理訂單的服務，可能比上週才建立的實驗專案更需要漏洞追蹤。GitHub 看得到程式庫活動，團隊還要補上系統是否仍在使用的資訊。
+對維護舊系統的人來說，這週的維運檢查可以從正式環境下手。一個多年沒改需求、每天仍在處理訂單的服務，可能比上週才建立的實驗專案更需要漏洞追蹤。GitHub 看得到程式庫活動，團隊還要補上系統是否仍在使用的資訊。
 
-資料查核至 2026 年 11 月 11 日，依據 GitHub 公告及官方設定文件。新政策尚未生效，我沒有測試暫停與恢復流程，也沒有修改任何 repository 的安全設定。後面的盤點方式是工程建議。
+依 12 月 8 日正式公告更新。暫停與恢復以 GitHub 文件為準，未在實際儲存庫測試，也未變更安全設定。
 
 ## 哪些專案會受到影響
 
@@ -61,7 +62,7 @@ Enterprise Cloud 另有[限制 repository 管理員啟停 Dependabot alerts 的�
 
 ## 十二月的檢查要保留什麼
 
-在 12 月 8 日前，替仍營運的服務保存 alerts 啟用狀態，以及幾筆已知警示的連結與處理狀態。生效後由有權限的人再次檢查設定，確認原有警示仍可查閱。若發現被暫停，依官方方式恢復，再核對那些警示。
+到設定確認 alerts 是否啟用。有先前的警示連結時，請有權限的人核對能否看見它和原有的處理狀態。若正式服務的警示已被暫停，可以在設定重新啟用，再抽查舊警示是否回來。沒有切換前的紀錄，就先標「無基準可比」，從這次開始留存。
 
 零筆警示可能是沒有符合條件的發現，也可能需要檢查功能是否啟用、依賴是否被辨識或帳號是否看得到結果。驗收紀錄至少應能回答「功能開著嗎」「這個版本的依賴有納入嗎」「誰會處理發現」，不能只有一張空清單截圖。
 

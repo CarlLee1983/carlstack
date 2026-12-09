@@ -1,7 +1,8 @@
 ---
 title: "GitHub Actions 日誌的密鑰掃描"
-description: "GitHub 開放 Actions workflow logs 的 secret scanning 預覽。整理 Enterprise Cloud 授權、掃描時機與偵測限制，並設計遮罩對照、告警巡檢和憑證撤銷的驗收方式。"
+description: "GitHub Actions 日誌的祕密掃描已正式推出。整理可用方案、啟用後才掃描的範圍，以及如何驗收告警和憑證輪替。"
 publishDate: 2026-11-10T10:12:27+08:00
+updatedDate: 2026-12-09T10:04:54+08:00
 draft: false
 featured: false
 tags:
@@ -14,15 +15,15 @@ cover: ../../assets/covers/github-actions-log-secret-scanning.webp
 coverAlt: "紙帶日誌通過檢查裝置後落入托盤，放大鏡找到紅色鑰匙，旁邊未響的鈴提醒告警仍需要人員查看。"
 ---
 
-GitHub 在 [2026 年 11 月 9 日公告](https://github.blog/changelog/2026-11-09-secret-scanning-detects-secrets-in-github-actions-workflow-logs/)，將 secret scanning 擴到 Actions workflow logs，進入公開預覽。工作流結束後，GitHub 才掃描日誌中的 provider patterns；找到的密鑰會進入 repository 原有的 secret scanning 告警清單。
+GitHub 於 [2026 年 12 月 8 日正式推出 Actions 日誌的祕密掃描](https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/)，接續 [11 月 9 日的公開預覽](https://github.blog/changelog/2026-11-09-secret-scanning-detects-secrets-in-github-actions-workflow-logs/)。工作流結束後才掃描支援的供應者格式。可在儲存庫的 secret scanning 告警以 `location:actions-logs` 找出這類結果。
 
-我會把這項功能納入 CI 憑證管理，但導入單還需要寫上誰負責看告警。預覽期間不會發送這類告警的通知，團隊若沿用「收到通知才處理」的習慣，可能已經有發現卻沒有人接手。
+告警建立後，憑證可能還留在日誌裡，也可能仍有效。負責人要能從告警找到該次執行，再請憑證管理者輪替並追查其他執行紀錄。
 
-查核日期為 2026 年 11 月 10 日，依據 GitHub 公告與官方文件。我沒有在 Enterprise Cloud 租戶啟用此預覽、投放測試憑證或量測告警延遲。下列試行與驗收流程是工程建議，範例只使用無存取能力的假值。
+依 12 月 8 日公告更新。未在 Enterprise Cloud 租戶啟用或量測告警延遲；下列驗收範例只使用無存取能力的假值。
 
 ## 企業政策與 repository 設定都要確認
 
-公告把預覽資格限定在 GitHub Enterprise Cloud，企業須有 GitHub Secret Protection 或 GitHub Advanced Security，包含使用 GHE.com data residency 的企業。政策預設關閉，且只適用於上述授權下已開啟 secret scanning 的 repositories。不能從「公開 repo 原本就有免費掃描」推得它已經掃描 Actions 日誌。
+正式版適用於 GitHub Enterprise Cloud，企業須有 GitHub Secret Protection 或 GitHub Advanced Security，包含使用 GHE.com data residency 的企業。政策預設關閉，且只適用於上述授權下已開啟 secret scanning 的 repositories。不能從「公開 repo 原本就有免費掃描」推得它已經掃描 Actions 日誌。
 
 依[企業政策文件](https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-code-security-and-analysis-for-your-enterprise#enforcing-a-policy-for-secret-scanning-in-github-actions-workflow-logs)，enterprise owner 可到 Policies → Advanced Security，在 Secret scanning for Actions workflow logs 的 All repositories 選單選擇 Enabled。
 
@@ -87,9 +88,11 @@ jobs:
 
 ## 沒有通知時，巡檢要能找到接手的人
 
-預覽公告要求直接查看 repository 的 secret scanning 告警。我的試行建議是在值班交接和敏感部署結束後安排查看，記錄最後檢查時間與未結案項目。這是團隊自訂的節奏，並非 GitHub 的通知服務或保證。
+正式版公告提供日誌告警的查詢條件，未在公告中交代該類告警的通知方式。可以先在值班交接時直接查看清單，記錄最後檢查時間與未結案項目。
 
-如果既有流程靠 webhook 或第三方安全平台接手，也應在試行中確認這類日誌告警有沒有抵達。一般 secret scanning 的整合能力，不能直接當成這次預覽已驗證的通知路徑。尚未驗證時，保留直接查看告警清單的步驟。
+如果既有流程靠 webhook 或第三方安全平台接手，也應在試行中確認這類日誌告警有沒有抵達。一般 secret scanning 的整合文件無法替代這項核對。尚未驗證時，保留直接查看告警清單的步驟。
+
+私有與內部儲存庫每個 workflow 的每種祕密最多開 10 則告警，已關閉的也計入；公開儲存庫不受此上限，但仍須符合日誌掃描的啟用條件。不要用告警總數推算洩漏次數。
 
 告警存在的時間還可能比日誌長。11 月 9 日公告明確說，日誌刪除後告警仍會保留。這對追蹤修復有用，卻不代表被刪除的日誌仍可讀取。我建議在處理時留下 run ID、job、步驟、發現時間與撤銷紀錄；需要保存原始證據時，依團隊的存取與保留規範處理，避免把完整秘密複製到工單。
 
