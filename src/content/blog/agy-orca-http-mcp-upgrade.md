@@ -2,6 +2,7 @@
 title: "agy 升級後，Orca 為什麼出現兩份 MCP 工具？"
 description: "Antigravity CLI 1.5.26 開始在預設 ACP 模式支援 HTTP MCP。看 Orca 如何移除重複轉送，以及怎麼分開驗收新啟動和重新連線。"
 publishDate: 2026-12-09T10:05:36+08:00
+updatedDate: 2026-12-10T10:02:43+08:00
 draft: false
 featured: false
 tags: [AI Agent, AI Agent Workflow, MCP]
@@ -25,7 +26,7 @@ Orca 原本會讀取 agy 自己的 MCP 設定，把符合條件的 HTTP／SSE �
 
 [Orca #60803](https://github.com/stablyai/orca/pull/60803) 已在 12 月 8 日合入主分支。當 Orca 已辨識到 agy 1.5.26 或更新版本，就不再轉送 agy 自己的這批項目。舊版或版本不明時仍照舊轉送，避免舊版工具全數消失。這只處理 agy 自身設定的轉送，不能用來推論 Orca 中所有 MCP 設定都被停用。
 
-12 月 9 日查核時，Orca 的 [v1.4.299 發行版](https://github.com/stablyai/orca/releases/tag/v1.4.299)對應的[載入程式](https://github.com/stablyai/orca/blob/v1.4.299/src/main/antigravity/antigravity-own-mcp-servers.ts)還沒有這個版本判斷。比較自己手上的版本時，要對照已安裝版本的原始碼或發行說明，主分支合併紀錄不能代替。
+12 月 9 日查核時，Orca 的 [v1.4.299 發行版](https://github.com/stablyai/orca/releases/tag/v1.4.299)對應的[載入程式](https://github.com/stablyai/orca/blob/v1.4.299/src/main/antigravity/antigravity-own-mcp-servers.ts)還沒有這個版本判斷。12 月 10 日複核，[v1.4.300 發行說明](https://github.com/stablyai/orca/releases/tag/v1.4.300)已列入 #60803，[該版本的載入程式](https://github.com/stablyai/orca/blob/v1.4.300/src/main/antigravity/antigravity-own-mcp-servers.ts)也已包含 agy 1.5.26 的版本判斷。若還記著前一天的 v1.4.299，現在可以用這兩個正式版本辨認差異。
 
 重連也要另外驗。依 PR 作者說明，接回仍在執行的 agy 程序時，Orca 會跳過版本探測，仍可能走舊的轉送流程。作者報告在 macOS arm64 以隔離設定測過，還看到同一個需 OAuth 的端點發起兩次登入。這是作者的測試結果，不表示工具呼叫一定執行兩次，也不能解讀成其他作業系統已通過。
 
