@@ -79,3 +79,5 @@ GitHub 的初始估算約 13 萬行 TypeScript；由於 TUI 與 runtime 原先�
 - [Rust AI in Practice: Building LLM Applications With Rig](https://blog.jetbrains.com/rust/2026/09/09/rust-ai-in-practice/)，JetBrains，2026-09-09。
 
 若評估的是編譯器而非 Agent runtime，可接著看 [tsrs 的型別檢查影子驗證](/blog/tsrs-typecheck-shadow-validation/)：相同語意、診斷差異與版本基線需要另一套驗收，不能直接套用程序內嵌入的收益。
+
+延伸閱讀：[用 GitHub Copilot 批次整理測試報告](/blog/github-copilot-programmatic-tool-calling/)。
