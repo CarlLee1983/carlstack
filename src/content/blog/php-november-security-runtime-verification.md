@@ -1,7 +1,8 @@
 ---
-title: "PHP 8.2 到 8.5 的安全更新"
-description: "PHP 發布 8.2.36、8.3.37、8.4.28 與 8.5.13。整理本次重要漏洞的適用條件，以及 PHP-FPM、CLI 與發行版回補套件的更新確認方式。"
+title: "PHP 11 月與 12 月安全更新"
+description: "整理 PHP 11 月與 12 月安全修補版、Apache 和 PHP-FPM 的適用差異，以及確認服務實際換版的方法。"
 publishDate: 2026-11-20T10:03:41+08:00
+updatedDate: 2026-12-18T09:58:34+08:00
 draft: false
 featured: false
 tags:
@@ -13,11 +14,23 @@ coverAlt: "透明靛藍測試機架裝了三個黑色模組，右側留一個空
 repositoryUrl: https://github.com/php/php-src
 ---
 
+## 12 月 17 日：五條分支發布安全更新
+
+上游修補版是 **8.2.37、8.3.38、8.4.29、8.5.14、8.6.1**。使用發行版套件時，對照維護商的安全公告與完整套件版本。11 月公告與驗收方法保留在下方。[PHP 官方發布公告](https://www.php.net/archive/2026.php#2026-12-17-1) · [PHP 變更紀錄](https://www.php.net/ChangeLog-8.php)
+
+- **Apache `mod_php`（CVE-2026-151113）**：優先檢查有自訂 PHP 400 錯誤頁的部署。這一項是 Apache 模組的問題，PHP-FPM 和 PHP-CGI 不受這個項目影響。[官方公告](https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q)
+- **MySQL 原生驅動（CVE-2026-151070）**：若連線使用 `gb18030`，又靠字串跳脫把資料組進 SQL，應優先修補並檢查是否能改用資料庫原生的參數綁定。[官方公告](https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph)
+- **PHP-FPM 範例監控頁（CVE-2026-150387）**：影響有部署並使用 FPM 附帶的 `status.html` 的環境。更新 FPM 後，也要確認 Web server 提供的範例檔沒有停在舊版；沒在用的監控頁不必保留。[官方公告](https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6)
+
+先列出代理後方實際接流量的副本，再逐台比對映像或套件，確認舊程序已退場。這一節查核的是上游公告，沒有檢測任何實際服務。
+
+## 11 月 19 日：四條分支的修補與驗收
+
 PHP 在 2026 年 11 月 19 日發布四個安全更新版本：**8.2.36、8.3.37、8.4.28 與 8.5.13**。仍使用這四條分支的服務，應安排更新到對應修補版；這次修補不需要和跨分支升級綁在同一張工單。[PHP 官方發布公告](https://www.php.net/archive/2026.php)
 
 本次有 Critical 等級漏洞，但不能把公告讀成「所有 PHP 網站都能直接遭到遠端入侵」。PHP 的預告已說明，Critical 項目涉及非預設設定或少見部署。判斷個別服務的風險，必須對照該漏洞的執行模式、設定與程式行為。[官方安全更新預告](https://www.php.net/archive/2026.php#2026-11-18-1)
 
-本文核對至 11 月 20 日的官方資料，只整理防禦與部署檢查；沒有重現漏洞或測試任何實際服務。先前的 [10 月 PHP 安全更新](/blog/php2shell-request-lifecycle-patching/)處理另一批公告，不能用當時的修補版本結束本次檢查。
+以下 11 月段落核對至 11 月 20 日的官方資料，只整理防禦與部署檢查；沒有重現漏洞或測試任何實際服務。先前的 [10 月 PHP 安全更新](/blog/php2shell-request-lifecycle-patching/)處理另一批公告，不能用當時的修補版本結束本次檢查。
 
 ## 四項容易判斷錯誤的適用條件
 
