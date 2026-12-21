@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Google Gemini agent 持續對話與背景任務示意圖</title>
+  <desc id="desc">深藍背景上，一條連續對話線串起多個任務節點，右側圓形節點代表 Gemini Live 與跨應用程式工作。</desc>
+  <rect width="1200" height="675" fill="#0f172a"/>
+  <rect x="70" y="70" width="1060" height="535" rx="36" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <circle cx="300" cy="300" r="118" fill="none" stroke="#38bdf8" stroke-width="10"/>
+  <circle cx="300" cy="300" r="58" fill="#2563eb"/>
+  <path d="M300 242 L326 300 L300 358 L274 300 Z" fill="#e0f2fe"/>
+  <path d="M418 300 H760" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <rect x="760" y="170" width="260" height="72" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <rect x="760" y="272" width="260" height="72" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <rect x="760" y="374" width="260" height="72" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <circle cx="806" cy="206" r="16" fill="#f59e0b"/>
+  <circle cx="806" cy="308" r="16" fill="#22c55e"/>
+  <circle cx="806" cy="410" r="16" fill="#a78bfa"/>
+  <rect x="842" y="196" width="140" height="20" rx="10" fill="#cbd5e1"/>
+  <rect x="842" y="298" width="110" height="20" rx="10" fill="#cbd5e1"/>
+  <rect x="842" y="400" width="128" height="20" rx="10" fill="#cbd5e1"/>
+  <rect x="150" y="486" width="520" height="28" rx="14" fill="#e2e8f0"/>
+  <rect x="150" y="534" width="360" height="22" rx="11" fill="#94a3b8"/>
+  <text x="150" y="140" font-family="sans-serif" font-size="44" font-weight="700" fill="#f8fafc">Gemini agent</text>
+  <text x="150" y="182" font-family="sans-serif" font-size="26" fill="#cbd5e1">One continuous conversation</text>
+</svg>

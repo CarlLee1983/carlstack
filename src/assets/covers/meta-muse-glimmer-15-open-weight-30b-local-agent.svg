@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Meta 釋出 Muse Glimmer 1.5 開源權重，29.6B 多模態模型主打單張消費級 GPU 跑本機 agent</title>
+  <desc id="desc">深色幾何封面圖，標示 Muse Glimmer 1.5、29.6B 參數、Apache 2.0 開源權重與 1M context，記憶體數字示意 INT4 權重加 1M KV cache 約 22.1 GiB、可塞進 32GB RAM。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#101a33"/>
+      <stop offset="1" stop-color="#1b0f24"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0 0 L9 3 L0 6 Z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.35" stroke="#24406e" stroke-width="1">
+    <path d="M0 120 H1200 M0 240 H1200 M0 360 H1200 M0 480 H1200 M0 600 H1200"/>
+    <path d="M150 0 V675 M350 0 V675 M550 0 V675 M750 0 V675 M950 0 V675"/>
+  </g>
+  <polygon points="820,0 1200,0 1200,300 980,180" fill="#38bdf8" opacity="0.16"/>
+  <polygon points="0,675 0,470 300,675" fill="#2dd4bf" opacity="0.10"/>
+  <polygon points="930,675 1200,430 1200,675" fill="#a78bfa" opacity="0.14"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="96" fill="#7dd3fc" font-size="30" font-weight="700" letter-spacing="3">APACHE 2.0 開源權重 · 12/18 釋出</text>
+    <text x="72" y="176" fill="#ffffff" font-size="72" font-weight="800">Muse Glimmer 1.5</text>
+    <text x="72" y="252" fill="#ffffff" font-size="54" font-weight="700">29.6B 多模態 · 1M context</text>
+    <text x="72" y="322" fill="#cbd5e1" font-size="34">單張消費級 GPU / Mac 跑本機 agent</text>
+    <text x="72" y="374" fill="#cbd5e1" font-size="34">text/image/video 輸入，text 輸出</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="40" font-weight="700">
+    <text x="880" y="150" fill="#38bdf8">BF16 ≈59GB</text>
+    <text x="905" y="215" fill="#7dd3fc">INT4 22.1 GiB</text>
+    <text x="930" y="280" fill="#c4b5fd">NVFP4 21.8 GiB</text>
+    <text x="960" y="345" fill="#a78bfa">+ KV cache 1M</text>
+  </g>
+  <g>
+    <rect x="72" y="438" width="320" height="118" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+    <text x="102" y="488" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">32GB RAM</text>
+    <text x="102" y="528" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="22">4-bit KV cache 跑滿 1M</text>
+    <path d="M410 497 H520" stroke="url(#accent)" stroke-width="8" marker-end="url(#arrow)"/>
+    <rect x="545" y="438" width="320" height="118" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
+    <text x="575" y="488" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">24 GiB GPU</text>
+    <text x="575" y="528" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="22">512K，或 offload 跑 1M</text>
+    <path d="M883 497 H970" stroke="url(#accent)" stroke-width="8"/>
+    <polygon points="970,478 1015,497 970,516" fill="#a78bfa"/>
+    <rect x="1020" y="438" width="120" height="118" rx="14" fill="#17102a" stroke="#a78bfa" stroke-width="3"/>
+    <text x="1038" y="490" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">本機</text>
+    <text x="1038" y="526" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">agent</text>
+  </g>
+  <text x="72" y="622" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="24">附 muse-inference 推論引擎 · Meta 不在自家 API 提供</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Gemini Titanium 與 Fairwind Beacon</title>
+  <desc id="desc">深色幾何封面，標示 Gemini Titanium、Fairwind Beacon、核准夥伴限定，以及每百萬 tokens input 6 美元、output 30 美元。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#111a3a"/>
+      <stop offset="1" stop-color="#062a33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2">
+    <polygon points="820,60 1080,210 950,430 700,360"/>
+    <polygon points="700,360 950,430 860,610 600,540"/>
+    <polygon points="820,60 700,360 600,540 520,240"/>
+    <circle cx="950" cy="430" r="120"/>
+    <circle cx="820" cy="60" r="8" fill="#34d399" stroke="none"/>
+    <circle cx="1080" cy="210" r="8" fill="#38bdf8" stroke="none"/>
+    <circle cx="700" cy="360" r="8" fill="#fbbf24" stroke="none"/>
+    <circle cx="950" cy="430" r="8" fill="#34d399" stroke="none"/>
+  </g>
+  <g stroke="#34d399" stroke-opacity="0.35" stroke-width="1.5">
+    <path d="M0 560 L360 470 L720 560 L1200 450" fill="none"/>
+    <path d="M0 610 L420 520 L840 610 L1200 520" fill="none"/>
+  </g>
+  <rect x="72" y="72" width="96" height="8" fill="url(#accent)"/>
+  <text x="72" y="150" font-family="Arial, 'Noto Sans TC', sans-serif" font-size="30" letter-spacing="6" fill="#7dd3fc">GOOGLE DEEPMIND · 2026-12-16</text>
+  <text x="72" y="245" font-family="Arial, 'Noto Sans TC', sans-serif" font-size="82" font-weight="700" fill="#f8fafc">Gemini Titanium</text>
+  <text x="72" y="325" font-family="Arial, 'Noto Sans TC', sans-serif" font-size="54" font-weight="700" fill="#34d399">Fairwind Beacon</text>
+  <text x="72" y="395" font-family="Arial, 'Noto Sans TC', sans-serif" font-size="34" fill="#cbd5e1">frontier 資安模型 · 核准夥伴限定</text>
+  <g font-family="Arial, 'Noto Sans TC', sans-serif">
+    <rect x="72" y="452" width="300" height="104" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="100" y="495" font-size="24" fill="#94a3b8">INPUT / 1M TOKENS</text>
+    <text x="100" y="540" font-size="44" font-weight="700" fill="#f8fafc">$6</text>
+    <rect x="400" y="452" width="320" height="104" rx="14" fill="#0f172a" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="428" y="495" font-size="24" fill="#94a3b8">OUTPUT / 1M TOKENS</text>
+    <text x="428" y="540" font-size="44" font-weight="700" fill="#f8fafc">$30</text>
+  </g>
+  <text x="72" y="625" font-family="Arial, 'Noto Sans TC', sans-serif" font-size="24" fill="#94a3b8">額外審查 · 最強安全控制 · 無一般公開上市計畫</text>
+</svg>
