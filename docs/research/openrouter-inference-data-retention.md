@@ -8,3 +8,9 @@
 - 依原始網址、Novita、OpenRouter、ZDR 和資料保留核對 main 文章、研究、佇列；和 11/23 GitHub 週報分開。其餘快報選題未當作本次新文章。
 - 系列接第 118 篇；相鄰第 117 篇使用灰色抽屜與多層置中正視構圖。本篇使用原創水粉、斜向分道與淺鼠尾草配色。1600×900 WebP，已目視全尺寸、4:3 與 16:10 卡片裁切。
 - 同雲端本機 Chromium 已遇到 socket 權限限制，未完成 320 px 實頁視覺；不把封面裁切視為手機版驗收。
+
+## 2026-12-23 更新
+
+- [Verified ZDR](https://openrouter.ai/blog/announcements/verified-zdr/) 日期 12/21；首日 127 個模型。每季獨立稽核與 Stripe 供應商評估兩條資格路徑，不能一律敘述為每季程式碼稽核。Safety Retention 設定獨立。
+- [Provider canary testing](https://openrouter.ai/blog/announcements/provider-canary-testing/) 與 [Provider Security Transparency](https://openrouter.ai/blog/announcements/provider-security-transparency/) 同日公告。105 家供應商有 64 家至少列一項新安全欄位；空白表示未取得。
+- 保留原始 URL、publishDate、系列第 118 篇、原創封面；更新原章節，未另開重複文章。未使用實際帳號、未發送模型請求。
