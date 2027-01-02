@@ -69,3 +69,5 @@ Exalate Classic 5.39.1 hotfix 於 12 月 18 日釋出，來自次級來源整理
 
 - 主來源：[Exalate 官方狀態頁事件更新（12 月 19 日 12:15 CET）](https://status.exalate.com/incidents/l5vdzxzzg0pr)
 - 次級來源：[timhowland.com 12 月 19 日整理](https://timhowland.com/daily/2026-12-19-cve/)
+
+延伸閱讀：[Foxit 資安事件與第三方整合憑證撤銷](/blog/foxit-integration-credential-revocation/)，區分簽署 API、目錄同步和登入工作階段的處置方式。

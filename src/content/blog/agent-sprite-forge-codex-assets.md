@@ -2,6 +2,7 @@
 title: "Agent Sprite Forge 的遊戲素材製作與驗收"
 description: "Agent Sprite Forge v1.2.2 新增 Codex plugin 並修正地圖物件圖層及 GIF 時間。以角色動畫和地圖匯入為例，整理素材規格、付費路徑及遊戲引擎驗收。"
 publishDate: 2027-01-01T10:09:00+08:00
+updatedDate: 2027-01-02T10:04:51+08:00
 draft: false
 featured: false
 tags: [AI 工程化, 開源專案, 技術選型]
@@ -40,7 +41,7 @@ v1.2.2 的 [README](https://github.com/0x0funky/agent-sprite-forge/blob/v1.2.2/R
 
 ## 地圖匯入與動畫驗收
 
-v1.2.2 修復一項很容易漏掉的地圖問題。過去 Godot 與 LDtk 的輸出可能把不同物件都放進第一個物件圖層，驗證卻回報通過。現在工具會依指定圖層匯出，未指定有效圖層時回報錯誤。作者表示已用 Godot 4.5.1、4.8 觀察橋與樹冠的實際場景，LDtk 編輯器尚未開啟驗證。
+v1.2.2 修復一項很容易漏掉的地圖問題。過去 Godot 與 LDtk 的輸出可能把不同物件都放進第一個物件圖層，驗證卻回報通過。現在工具會依指定圖層匯出。[v1.2.2 的物件圖層處理程式](https://github.com/0x0funky/agent-sprite-forge/blob/v1.2.2/skills/generate2dmap/scripts/export_godot.py#L481-L503) 顯示，有指定 `layer` 時，名稱不是物件圖層就會報錯；省略 `layer` 且存在物件圖層時，則會使用第一個物件圖層。作者表示已用 Godot 4.5.1、4.8 觀察橋與樹冠的實際場景，LDtk 編輯器尚未開啟驗證。
 
 除了靜態檔檔名及圖層檢查，驗收還需要實際建立小場景。例如俯視角地圖的地面、橋面及樹冠應為獨立圖層。角色走過橋面時不可跳到樹冠上方，樹冠也不應阻擋角色通過；障礙與碰撞資料應和畫面吻合。切換角色方向時，落腳位置不應跳動。
 
